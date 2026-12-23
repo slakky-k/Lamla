@@ -1,4 +1,4 @@
-name: Build LAMLA Mod
+name: Build LAMLA Mod v2
 on:
   push:
   workflow_dispatch:
@@ -14,6 +14,9 @@ jobs:
           cd mod/preloader-android
           git fetch -q --depth 1 https://github.com/LiteLDev/preloader-android cc08b40a31471d3e2dedb267f5f17b28da2b0604
           git checkout -q FETCH_HEAD
+      - name: Fix helper library
+        run: |
+          sed -i '/^add_subdirectory/i add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include stdlib.h>")' mod/CMakeLists.txt
       - name: Build
         run: |
           cmake -S mod -B out -G Ninja \
